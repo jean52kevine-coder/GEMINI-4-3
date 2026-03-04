@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Globe, ShoppingCart, Wrench, CheckCircle2 } from 'lucide-react';
+import { Globe, ShoppingCart, Wrench, CheckCircle2, ShieldCheck, TrendingUp, Target, Zap } from 'lucide-react';
 import { RotatingText } from '../components/RotatingText';
 import { GlowingEffect } from '../components/ui/glowing-effect';
 
@@ -9,16 +9,16 @@ export function Services() {
   const [activeStep, setActiveStep] = useState(0);
 
   const steps = [
-    { label: 'Étape 1', title: 'Découverte', desc: 'Analyse de vos besoins, de votre cible et de vos objectifs commerciaux lors d\'un appel de 30 minutes.', tag: 'Jour 1' },
-    { label: 'Étape 2', title: 'Maquette', desc: 'Création d\'un design sur-mesure, moderne et adapté à votre image de marque. Validation ensemble.', tag: 'Jours 2-5' },
-    { label: 'Étape 3', title: 'Développement', desc: 'Intégration technique, optimisation pour les mobiles et mise en place des bases SEO.', tag: 'Jours 5-12' },
-    { label: 'Étape 4', title: 'Lancement', desc: 'Tests finaux, mise en ligne de votre site et formation à l\'outil d\'administration.', tag: 'Jours 12-14' },
+    { label: 'Étape 1', title: 'Immersion', desc: 'Analyse approfondie de votre écosystème, de votre cible et de vos enjeux commerciaux pour définir une stratégie digitale sur-mesure.', tag: 'Stratégie' },
+    { label: 'Étape 2', title: 'Conception', desc: 'Création d\'une direction artistique unique et élaboration des maquettes haute fidélité. Chaque détail est pensé pour l\'impact.', tag: 'Design' },
+    { label: 'Étape 3', title: 'Développement', desc: 'Intégration pixel-perfect avec les technologies les plus performantes. Un code propre, rapide et optimisé pour les moteurs de recherche.', tag: 'Technique' },
+    { label: 'Étape 4', title: 'Déploiement', desc: 'Tests rigoureux, mise en production sécurisée et passation. Votre nouvel atout digital est prêt à générer des résultats.', tag: 'Lancement' },
   ];
 
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 3000);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
@@ -28,9 +28,12 @@ export function Services() {
       <section className="px-6 text-center max-w-4xl mx-auto relative pb-24">
         <div className="pill-badge mb-6">NOS SERVICES</div>
         <h1 className="font-display text-5xl md:text-7xl text-white mb-8">
-          Propulsez votre présence <br className="hidden md:block" />
-          <RotatingText words={["vers l'avenir.", "vers le succès.", "vers le sommet."]} />
+          L'Excellence Digitale au <br className="hidden md:block" />
+          <RotatingText words={["service de votre croissance.", "service de votre marque.", "service de vos ventes."]} />
         </h1>
+        <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
+          Des solutions web sur-mesure, conçues pour captiver votre audience, asseoir votre autorité et convertir vos visiteurs en clients fidèles.
+        </p>
         
         {/* Laser lines converging */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-32 overflow-hidden opacity-50">
@@ -45,13 +48,12 @@ export function Services() {
         {/* Vitrine */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 py-24 border-t border-white/10 items-center">
           <div className="flex flex-col gap-6 order-2 md:order-1">
-            <div className="pill-badge self-start">À PARTIR DE 497€</div>
             <h2 className="font-display text-4xl text-white">Site Vitrine</h2>
             <p className="text-white/60 text-lg leading-relaxed">
-              La carte de visite digitale parfaite pour votre entreprise. Présentez vos services, votre équipe et attirez de nouveaux clients locaux grâce à un référencement optimisé.
+              L'écrin digital de votre marque. Un site sur-mesure qui reflète votre prestige et positionne votre entreprise comme la référence de votre secteur.
             </p>
             <ul className="flex flex-col gap-3 mt-4">
-              {['Design 100% sur-mesure', 'Jusqu\'à 5 pages optimisées', 'Formulaire de contact & devis', 'Intégration Google Maps', 'Hébergement et nom de domaine 1 an'].map((item, i) => (
+              {['Design exclusif et aligné sur votre identité', 'Expérience utilisateur (UX) fluide et intuitive', 'Optimisation technique pour des temps de chargement éclairs', 'Architecture pensée pour la conversion', 'Interface d\'administration simplifiée', 'Adaptabilité parfaite sur tous les écrans'].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-white/80">
                   <span className="text-[#1DB954] font-bold mt-0.5">—</span>
                   <span>{item}</span>
@@ -59,18 +61,11 @@ export function Services() {
               ))}
             </ul>
             <Link to="/contact" className="text-[#1DB954] font-medium mt-4 flex items-center gap-2 hover:text-[#1ed760] transition-colors">
-              Demander un devis →
+              Discuter de mon projet vitrine →
             </Link>
           </div>
           <div className="order-1 md:order-2 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
-            <GlowingEffect
-              spread={40}
-              glow={true}
-              disabled={false}
-              proximity={64}
-              inactiveZone={0.01}
-              borderWidth={3}
-            />
+            <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
             <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <Globe size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
@@ -81,27 +76,19 @@ export function Services() {
         {/* E-commerce */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 py-24 border-t border-white/10 items-center">
           <div className="order-1 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
-            <GlowingEffect
-              spread={40}
-              glow={true}
-              disabled={false}
-              proximity={64}
-              inactiveZone={0.01}
-              borderWidth={3}
-            />
+            <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
             <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-[#00c2ff]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <ShoppingCart size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
             </div>
           </div>
           <div className="flex flex-col gap-6 order-2">
-            <div className="pill-badge self-start">À PARTIR DE 747€</div>
             <h2 className="font-display text-4xl text-white">Site E-commerce</h2>
             <p className="text-white/60 text-lg leading-relaxed">
-              Vendez vos produits 24h/24 et 7j/7. Une boutique en ligne performante, sécurisée et facile à gérer au quotidien pour développer votre chiffre d'affaires.
+              Votre canal de vente le plus performant. Une boutique en ligne haut de gamme, sécurisée et optimisée pour maximiser votre chiffre d'affaires.
             </p>
             <ul className="flex flex-col gap-3 mt-4">
-              {['Catalogue produits illimité', 'Paiement sécurisé (Stripe/PayPal)', 'Gestion des stocks et commandes', 'Espace client dédié', 'Formation à l\'utilisation'].map((item, i) => (
+              {['Parcours d\'achat optimisé pour réduire les abandons', 'Design produit immersif et valorisant', 'Système de paiement ultra-sécurisé', 'Gestion simplifiée des stocks et des commandes', 'Synchronisation avec vos outils métiers', 'Stratégie de fidélisation intégrée'].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-white/80">
                   <span className="text-[#1DB954] font-bold mt-0.5">—</span>
                   <span>{item}</span>
@@ -109,7 +96,7 @@ export function Services() {
               ))}
             </ul>
             <Link to="/contact" className="text-[#1DB954] font-medium mt-4 flex items-center gap-2 hover:text-[#1ed760] transition-colors">
-              Demander un devis →
+              Lancer ma boutique en ligne →
             </Link>
           </div>
         </div>
@@ -117,13 +104,12 @@ export function Services() {
         {/* Maintenance */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 py-24 border-t border-white/10 items-center">
           <div className="flex flex-col gap-6 order-2 md:order-1">
-            <div className="pill-badge self-start">DÈS 39€/MOIS</div>
             <h2 className="font-display text-4xl text-white">Maintenance & SEO</h2>
             <p className="text-white/60 text-lg leading-relaxed">
-              Un site web a besoin d'entretien pour rester performant et sécurisé. Nous gérons la technique pour que vous puissiez vous concentrer sur votre métier.
+              La garantie d'une performance continue. Nous assurons la pérennité, la sécurité et la visibilité de votre investissement digital.
             </p>
             <ul className="flex flex-col gap-3 mt-4">
-              {['Mises à jour de sécurité régulières', 'Sauvegardes automatiques', 'Modifications de contenu incluses', 'Optimisation continue du référencement', 'Rapport de performances mensuel'].map((item, i) => (
+              {['Sécurité proactive et protection anti-intrusion', 'Sauvegardes automatisées et redondantes', 'Mises à jour techniques invisibles pour vos utilisateurs', 'Optimisation continue du référencement naturel (SEO)', 'Suivi des performances et rapports détaillés', 'Accompagnement prioritaire et évolutions sur-mesure'].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-white/80">
                   <span className="text-[#1DB954] font-bold mt-0.5">—</span>
                   <span>{item}</span>
@@ -131,18 +117,11 @@ export function Services() {
               ))}
             </ul>
             <Link to="/contact" className="text-[#1DB954] font-medium mt-4 flex items-center gap-2 hover:text-[#1ed760] transition-colors">
-              Demander un devis →
+              Sécuriser mon site web →
             </Link>
           </div>
           <div className="order-1 md:order-2 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
-            <GlowingEffect
-              spread={40}
-              glow={true}
-              disabled={false}
-              proximity={64}
-              inactiveZone={0.01}
-              borderWidth={3}
-            />
+            <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
             <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <Wrench size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
@@ -157,7 +136,7 @@ export function Services() {
           <div className="flex flex-col items-center text-center mb-16 gap-4">
             <div className="pill-badge">NOTRE MÉTHODE</div>
             <h2 className="font-display text-4xl md:text-5xl text-white">
-              Notre Méthode en <span className="text-gradient">4 Étapes</span>
+              L'Excellence en <span className="text-gradient">4 Étapes</span>
             </h2>
           </div>
 
@@ -190,14 +169,7 @@ export function Services() {
                   transition={{ duration: 0.3 }}
                   className="relative h-full w-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3 absolute inset-0"
                 >
-                  <GlowingEffect
-                    spread={40}
-                    glow={true}
-                    disabled={false}
-                    proximity={64}
-                    inactiveZone={0.01}
-                    borderWidth={3}
-                  />
+                  <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
                   <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl border-[0.75px] border-white/5 p-8 sm:p-10 flex flex-col gap-4 overflow-hidden">
                     <div className="flex justify-between items-start">
                       <span className="text-[#1DB954] font-bold tracking-widest uppercase text-sm">{steps[activeStep].label}</span>
@@ -225,12 +197,76 @@ export function Services() {
                 />
               ))}
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-8 flex flex-col items-center gap-4">
-              <p className="text-white/60">Prêt à commencer ?</p>
-              <Link to="/contact" className="btn-primary">
-                Demander un devis →
+      {/* Pourquoi un site professionnel ? */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="flex flex-col items-center text-center mb-16 gap-4">
+          <div className="pill-badge">VOTRE AVANTAGE DIGITAL</div>
+          <h2 className="font-display text-4xl md:text-5xl text-white">
+            L'Impact d'une <span className="text-gradient">Présence Premium</span>
+          </h2>
+          <p className="text-white/60 text-lg max-w-2xl mx-auto mt-4">
+            Dans un monde hyper-connecté, votre site est souvent le premier point de contact avec vos futurs clients. Il ne doit laisser aucune place au doute.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {[
+            { icon: <ShieldCheck size={24} />, title: 'Crédibilité immédiate', desc: 'Un design soigné rassure instantanément et justifie votre positionnement haut de gamme.' },
+            { icon: <TrendingUp size={24} />, title: 'Acquisition en continu', desc: 'Un site optimisé travaille pour vous 24h/24, 7j/7, générant des opportunités même quand vous dormez.' },
+            { icon: <Target size={24} />, title: 'Avantage concurrentiel', desc: 'Démarquez-vous instantanément sur votre marché avec une image de marque forte et mémorable.' },
+            { icon: <Zap size={24} />, title: 'Rentabilité mesurable', desc: 'Transformez votre trafic en opportunités commerciales concrètes grâce à des parcours de conversion optimisés.' },
+          ].map((pillar, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3"
+            >
+              <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
+              <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-10 shadow-sm group">
+                <div className="w-14 h-14 rounded-xl bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954] group-hover:scale-110 transition-transform duration-300">
+                  {pillar.icon}
+                </div>
+                <h3 className="text-2xl font-bold text-white">{pillar.title}</h3>
+                <p className="text-white/60 text-lg leading-relaxed">{pillar.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-24 px-6">
+        <div className="max-w-[660px] mx-auto relative group rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+          <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={3} />
+          <div className="relative overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-10 md:p-14 flex flex-col items-center text-center gap-8">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/10 to-[#00c2ff]/5 opacity-50"></div>
+            
+            {/* Laser lines */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[#1DB954] to-transparent laser-pulse"></div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-[#00c2ff] to-transparent laser-pulse" style={{ animationDelay: '1s' }}></div>
+            
+            <div className="relative flex flex-col items-center text-center gap-8">
+              <h2 className="font-display text-4xl md:text-5xl text-white">
+                Concrétisons <span className="text-gradient">Votre Vision</span>
+              </h2>
+              <p className="text-white/60 text-lg">
+                Confiez votre projet à des experts dédiés à votre réussite. Échangeons sur vos ambitions lors d'une consultation confidentielle.
+              </p>
+              <Link to="/contact" className="btn-primary text-xl px-10 py-4 w-full sm:w-auto">
+                Planifier mon appel découverte
               </Link>
+              <div className="flex flex-wrap justify-center gap-6 text-sm text-white/70">
+                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#1DB954]" /> Audit offert</span>
+                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#1DB954]" /> Sur-mesure</span>
+                <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-[#1DB954]" /> Sans engagement</span>
+              </div>
             </div>
           </div>
         </div>
