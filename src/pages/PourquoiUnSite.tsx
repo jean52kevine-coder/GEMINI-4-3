@@ -1,6 +1,8 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Eye, Trophy, TrendingUp, Smartphone } from 'lucide-react';
+import { RotatingText } from '../components/RotatingText';
+import { GlowingEffect } from '../components/ui/glowing-effect';
 
 export function PourquoiUnSite() {
   return (
@@ -9,7 +11,8 @@ export function PourquoiUnSite() {
       <section className="px-6 text-center max-w-4xl mx-auto relative pb-24">
         <div className="pill-badge mb-6">VOTRE AVANTAGE DIGITAL</div>
         <h1 className="font-display text-5xl md:text-7xl text-white mb-8">
-          Pourquoi votre entreprise a <span className="text-gradient">besoin d'un site ?</span>
+          Pourquoi votre entreprise a <br className="hidden md:block" />
+          <RotatingText words={["besoin d'un site ?", "besoin de visibilité ?", "besoin de clients ?"]} />
         </h1>
         <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
           Les chiffres parlent d'eux-mêmes. Ne laissez pas votre concurrence prendre l'avantage.
@@ -62,13 +65,23 @@ export function PourquoiUnSite() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="card-base p-10 flex flex-col gap-6 group"
+              className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3"
             >
-              <div className="w-14 h-14 rounded-xl bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954] group-hover:scale-110 transition-transform duration-300">
-                {pillar.icon}
+              <GlowingEffect
+                spread={40}
+                glow={true}
+                disabled={false}
+                proximity={64}
+                inactiveZone={0.01}
+                borderWidth={3}
+              />
+              <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-10 shadow-sm group">
+                <div className="w-14 h-14 rounded-xl bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954] group-hover:scale-110 transition-transform duration-300">
+                  {pillar.icon}
+                </div>
+                <h3 className="text-2xl font-bold text-white">{pillar.title}</h3>
+                <p className="text-white/60 text-lg leading-relaxed">{pillar.desc}</p>
               </div>
-              <h3 className="text-2xl font-bold text-white">{pillar.title}</h3>
-              <p className="text-white/60 text-lg leading-relaxed">{pillar.desc}</p>
             </motion.div>
           ))}
         </div>

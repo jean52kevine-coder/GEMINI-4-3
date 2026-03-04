@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Plus, X } from 'lucide-react';
+import { CheckCircle2, Plus } from 'lucide-react';
+import { RotatingText } from '../components/RotatingText';
+import { GlowingEffect } from '../components/ui/glowing-effect';
 
 export function Tarifs() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -18,7 +20,7 @@ export function Tarifs() {
       {/* Hero */}
       <section className="px-6 text-center max-w-4xl mx-auto relative pb-24">
         <h1 className="font-display text-5xl md:text-7xl text-white mb-8">
-          Des Tarifs <span className="text-gradient">Clairs.</span> Zéro Surprise.
+          Des Tarifs <RotatingText words={["Clairs.", "Transparents.", "Simples."]} /> <br className="hidden md:block" /> Zéro Surprise.
         </h1>
       </section>
 
@@ -28,73 +30,103 @@ export function Tarifs() {
           {/* Vitrine */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="card-base p-8 flex flex-col gap-6"
+            className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3"
           >
-            <div className="text-white/50 font-bold tracking-widest uppercase text-sm">Site Vitrine</div>
-            <div className="font-display text-6xl text-white">497€</div>
-            <p className="text-white/60 leading-relaxed">
-              Idéal pour présenter votre activité et attirer de nouveaux clients.
-            </p>
-            <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
-              {['Design sur-mesure', 'Jusqu\'à 5 pages', 'Optimisation SEO', 'Formulaire de contact', 'Hébergement 1 an inclus'].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/80">
-                  <CheckCircle2 size={18} className="text-[#1DB954]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Link to="/contact" className="btn-outline text-center mt-auto">
-              Choisir cette offre
-            </Link>
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-8 shadow-sm">
+              <div className="text-white/50 font-bold tracking-widest uppercase text-sm">Site Vitrine</div>
+              <div className="font-display text-6xl text-white">497€</div>
+              <p className="text-white/60 leading-relaxed">
+                Idéal pour présenter votre activité et attirer de nouveaux clients.
+              </p>
+              <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
+                {['Design sur-mesure', 'Jusqu\'à 5 pages', 'Optimisation SEO', 'Formulaire de contact', 'Hébergement 1 an inclus'].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80">
+                    <CheckCircle2 size={18} className="text-[#1DB954]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="btn-outline text-center mt-auto">
+                Choisir cette offre
+              </Link>
+            </div>
           </motion.div>
 
           {/* E-commerce */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="card-base p-10 flex flex-col gap-6 relative border-[#1DB954]/55 shadow-[0_0_56px_rgba(29,185,84,0.2)] scale-100 md:scale-105 z-10 bg-[#1a1a1a]"
+            className="relative h-full rounded-[1.25rem] border-[#1DB954]/55 p-2 md:rounded-[1.5rem] md:p-3 shadow-[0_0_56px_rgba(29,185,84,0.2)] scale-100 md:scale-105 z-10"
           >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-primary text-white text-xs font-bold tracking-widest uppercase px-6 py-2 rounded-full">
-              BEST SELLER
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-10 shadow-sm">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-primary text-white text-xs font-bold tracking-widest uppercase px-6 py-2 rounded-full z-10">
+                BEST SELLER
+              </div>
+              <div className="text-[#1DB954] font-bold tracking-widest uppercase text-sm">Site E-commerce</div>
+              <div className="font-display text-6xl text-white">747€</div>
+              <p className="text-white/60 leading-relaxed">
+                La solution complète pour vendre vos produits en ligne 24/7.
+              </p>
+              <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
+                {['Design sur-mesure premium', 'Pages illimitées', 'Catalogue & Panier', 'Paiement sécurisé', 'Dashboard administrateur', 'Hébergement 1 an inclus'].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80">
+                    <CheckCircle2 size={18} className="text-[#1DB954]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="btn-primary text-center mt-auto">
+                Choisir cette offre
+              </Link>
             </div>
-            <div className="text-[#1DB954] font-bold tracking-widest uppercase text-sm">Site E-commerce</div>
-            <div className="font-display text-6xl text-white">747€</div>
-            <p className="text-white/60 leading-relaxed">
-              La solution complète pour vendre vos produits en ligne 24/7.
-            </p>
-            <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
-              {['Design sur-mesure premium', 'Pages illimitées', 'Catalogue & Panier', 'Paiement sécurisé', 'Dashboard administrateur', 'Hébergement 1 an inclus'].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/80">
-                  <CheckCircle2 size={18} className="text-[#1DB954]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Link to="/contact" className="btn-primary text-center mt-auto">
-              Choisir cette offre
-            </Link>
           </motion.div>
 
           {/* Maintenance */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="card-base p-8 flex flex-col gap-6"
+            className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3"
           >
-            <div className="text-white/50 font-bold tracking-widest uppercase text-sm">Maintenance & SEO</div>
-            <div className="font-display text-5xl text-white">39€<span className="text-2xl text-white/50 font-sans font-normal italic">/mois</span></div>
-            <p className="text-white/60 leading-relaxed">
-              Tranquillité d'esprit totale et amélioration continue de votre site.
-            </p>
-            <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
-              {['Sauvegardes automatiques', 'Mises à jour de sécurité', 'Modifications mineures incluses', 'Rapport mensuel SEO', 'Support prioritaire'].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/80">
-                  <CheckCircle2 size={18} className="text-[#1DB954]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Link to="/contact" className="btn-outline text-center mt-auto">
-              Choisir cette offre
-            </Link>
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-8 shadow-sm">
+              <div className="text-white/50 font-bold tracking-widest uppercase text-sm">Maintenance & SEO</div>
+              <div className="font-display text-5xl text-white">39€<span className="text-2xl text-white/50 font-sans font-normal italic">/mois</span></div>
+              <p className="text-white/60 leading-relaxed">
+                Tranquillité d'esprit totale et amélioration continue de votre site.
+              </p>
+              <ul className="flex flex-col gap-4 py-6 border-y border-white/10 my-2">
+                {['Sauvegardes automatiques', 'Mises à jour de sécurité', 'Modifications mineures incluses', 'Rapport mensuel SEO', 'Support prioritaire'].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80">
+                    <CheckCircle2 size={18} className="text-[#1DB954]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="btn-outline text-center mt-auto">
+                Choisir cette offre
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>

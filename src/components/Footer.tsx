@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AlteraLogo } from './AlteraLogo';
 
 export function Footer() {
   return (
@@ -8,10 +9,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
         <div className="lg:col-span-2 flex flex-col gap-6">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-              <span className="font-display text-white text-xl">A</span>
-            </div>
-            <span className="font-display text-2xl tracking-wide text-white">
+            <AlteraLogo className="w-12 h-12 transition-transform duration-300 group-hover:scale-110" />
+            <span className="font-display text-3xl tracking-wide text-white">
               ALT<span className="text-gradient">É</span>RA
             </span>
           </Link>

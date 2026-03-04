@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Globe, ShoppingCart, Wrench, CheckCircle2 } from 'lucide-react';
+import { RotatingText } from '../components/RotatingText';
+import { GlowingEffect } from '../components/ui/glowing-effect';
 
 export function Services() {
   const [activeStep, setActiveStep] = useState(0);
@@ -26,7 +28,8 @@ export function Services() {
       <section className="px-6 text-center max-w-4xl mx-auto relative pb-24">
         <div className="pill-badge mb-6">NOS SERVICES</div>
         <h1 className="font-display text-5xl md:text-7xl text-white mb-8">
-          Propulsez votre présence <span className="text-gradient">vers l'avenir.</span>
+          Propulsez votre présence <br className="hidden md:block" />
+          <RotatingText words={["vers l'avenir.", "vers le succès.", "vers le sommet."]} />
         </h1>
         
         {/* Laser lines converging */}
@@ -59,17 +62,37 @@ export function Services() {
               Demander un devis →
             </Link>
           </div>
-          <div className="order-1 md:order-2 bg-[#1a1a1a] rounded-3xl aspect-square flex items-center justify-center border border-white/5 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <Globe size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+          <div className="order-1 md:order-2 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <Globe size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+            </div>
           </div>
         </div>
 
         {/* E-commerce */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 py-24 border-t border-white/10 items-center">
-          <div className="order-1 bg-[#1a1a1a] rounded-3xl aspect-square flex items-center justify-center border border-white/5 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#00c2ff]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <ShoppingCart size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+          <div className="order-1 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#00c2ff]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <ShoppingCart size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+            </div>
           </div>
           <div className="flex flex-col gap-6 order-2">
             <div className="pill-badge self-start">À PARTIR DE 747€</div>
@@ -111,9 +134,19 @@ export function Services() {
               Demander un devis →
             </Link>
           </div>
-          <div className="order-1 md:order-2 bg-[#1a1a1a] rounded-3xl aspect-square flex items-center justify-center border border-white/5 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <Wrench size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+          <div className="order-1 md:order-2 relative aspect-square rounded-3xl border-[0.75px] border-white/10 p-2 md:p-3">
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={3}
+            />
+            <div className="relative h-full w-full bg-[#1a1a1a] rounded-2xl flex items-center justify-center border border-white/5 overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1DB954]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <Wrench size={120} className="text-white/10 group-hover:text-white/20 transition-colors duration-500" />
+            </div>
           </div>
         </div>
       </section>
@@ -155,16 +188,26 @@ export function Services() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="card-base p-8 sm:p-10 flex flex-col gap-4 absolute inset-0"
+                  className="relative h-full w-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3 absolute inset-0"
                 >
-                  <div className="flex justify-between items-start">
-                    <span className="text-[#1DB954] font-bold tracking-widest uppercase text-sm">{steps[activeStep].label}</span>
-                    <span className="pill-badge bg-[#1DB954]/20 border-[#1DB954]/40 text-[#1DB954]">{steps[activeStep].tag}</span>
+                  <GlowingEffect
+                    spread={40}
+                    glow={true}
+                    disabled={false}
+                    proximity={64}
+                    inactiveZone={0.01}
+                    borderWidth={3}
+                  />
+                  <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl border-[0.75px] border-white/5 p-8 sm:p-10 flex flex-col gap-4 overflow-hidden">
+                    <div className="flex justify-between items-start">
+                      <span className="text-[#1DB954] font-bold tracking-widest uppercase text-sm">{steps[activeStep].label}</span>
+                      <span className="pill-badge bg-[#1DB954]/20 border-[#1DB954]/40 text-[#1DB954]">{steps[activeStep].tag}</span>
+                    </div>
+                    <h3 className="font-display text-4xl text-white">{steps[activeStep].title}</h3>
+                    <p className="text-white/70 text-lg leading-relaxed mt-2">
+                      {steps[activeStep].desc}
+                    </p>
                   </div>
-                  <h3 className="font-display text-4xl text-white">{steps[activeStep].title}</h3>
-                  <p className="text-white/70 text-lg leading-relaxed mt-2">
-                    {steps[activeStep].desc}
-                  </p>
                 </motion.div>
               </AnimatePresence>
             </div>

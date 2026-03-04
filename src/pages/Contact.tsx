@@ -1,6 +1,8 @@
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Mail, MapPin, Clock, CheckCircle2, Globe, ShoppingCart, Wrench, Edit3 } from 'lucide-react';
+import { RotatingText } from '../components/RotatingText';
+import { GlowingEffect } from '../components/ui/glowing-effect';
 
 export function Contact() {
   const [step, setStep] = useState(1);
@@ -43,7 +45,8 @@ export function Contact() {
           CONTACT
         </div>
         <h1 className="font-display text-5xl md:text-7xl text-white mb-8">
-          Parlons de votre <span className="text-gradient">projet</span>
+          Parlons de votre <br className="hidden md:block" />
+          <RotatingText words={["projet", "avenir", "réussite"]} />
         </h1>
         <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
           Réponse garantie sous 24h · Consultation 30 min offerte · Devis gratuit
@@ -57,51 +60,90 @@ export function Contact() {
           
           {/* Left Column - Info */}
           <div className="flex flex-col gap-6">
-            <div className="bg-[#1DB954]/10 border border-[#1DB954]/20 rounded-2xl p-8 flex flex-col gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#1DB954]/20 flex items-center justify-center text-[#1DB954]">
-                <Calendar size={24} />
-              </div>
-              <h3 className="text-xl font-bold text-white">Consultation offerte</h3>
-              <p className="text-white/70 leading-relaxed">
-                30 minutes pour définir ensemble votre projet, vos objectifs et la meilleure stratégie digitale à adopter.
-              </p>
-            </div>
-
-            <div className="card-base p-8 flex flex-col gap-6">
-              <div className="flex items-center gap-4 text-white/80">
-                <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
-                  <Mail size={20} />
+            <div className="relative h-full rounded-[1.25rem] border-[#1DB954]/20 p-2 md:rounded-[1.5rem] md:p-3">
+              <GlowingEffect
+                spread={40}
+                glow={true}
+                disabled={false}
+                proximity={64}
+                inactiveZone={0.01}
+                borderWidth={3}
+              />
+              <div className="relative flex h-full flex-col gap-4 overflow-hidden rounded-xl border-[0.75px] border-[#1DB954]/20 bg-[#1DB954]/10 p-8 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#1DB954]/20 flex items-center justify-center text-[#1DB954]">
+                  <Calendar size={24} />
                 </div>
-                <span>contact@altera.fr</span>
-              </div>
-              <div className="flex items-center gap-4 text-white/80">
-                <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
-                  <MapPin size={20} />
-                </div>
-                <span>Saint-Dizier, France (remote)</span>
-              </div>
-              <div className="flex items-center gap-4 text-white/80">
-                <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
-                  <Clock size={20} />
-                </div>
-                <span>Réponse sous 24h</span>
+                <h3 className="text-xl font-bold text-white">Consultation offerte</h3>
+                <p className="text-white/70 leading-relaxed">
+                  30 minutes pour définir ensemble votre projet, vos objectifs et la meilleure stratégie digitale à adopter.
+                </p>
               </div>
             </div>
 
-            <div className="bg-[#1a1a1a] border border-white/5 rounded-2xl p-8 flex flex-col gap-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#1DB954]/5 rounded-full blur-3xl"></div>
-              <blockquote className="text-white/80 italic leading-relaxed relative z-10">
-                "Votre investissement est récupéré en moyenne en 4 à 6 mois grâce aux nouveaux clients générés."
-              </blockquote>
-              <div className="text-white/40 text-sm mt-2 relative z-10">
-                — Résultat moyen · clients ALTÉRA
+            <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+              <GlowingEffect
+                spread={40}
+                glow={true}
+                disabled={false}
+                proximity={64}
+                inactiveZone={0.01}
+                borderWidth={3}
+              />
+              <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-8 shadow-sm">
+                <div className="flex items-center gap-4 text-white/80">
+                  <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
+                    <Mail size={20} />
+                  </div>
+                  <span>contact@altera.fr</span>
+                </div>
+                <div className="flex items-center gap-4 text-white/80">
+                  <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
+                    <MapPin size={20} />
+                  </div>
+                  <span>Saint-Dizier, France (remote)</span>
+                </div>
+                <div className="flex items-center gap-4 text-white/80">
+                  <div className="w-10 h-10 rounded-lg bg-[#1DB954]/10 flex items-center justify-center text-[#1DB954]">
+                    <Clock size={20} />
+                  </div>
+                  <span>Réponse sous 24h</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+              <GlowingEffect
+                spread={40}
+                glow={true}
+                disabled={false}
+                proximity={64}
+                inactiveZone={0.01}
+                borderWidth={3}
+              />
+              <div className="relative flex h-full flex-col gap-4 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#1a1a1a] p-8 shadow-sm">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#1DB954]/5 rounded-full blur-3xl"></div>
+                <blockquote className="text-white/80 italic leading-relaxed relative z-10">
+                  "Votre investissement est récupéré en moyenne en 4 à 6 mois grâce aux nouveaux clients générés."
+                </blockquote>
+                <div className="text-white/40 text-sm mt-2 relative z-10">
+                  — Résultat moyen · clients ALTÉRA
+                </div>
               </div>
             </div>
           </div>
 
           {/* Right Column - Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white/[0.03] border border-white/[0.08] rounded-[20px] p-8 md:p-10 relative overflow-hidden">
+            <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+              <GlowingEffect
+                spread={40}
+                glow={true}
+                disabled={false}
+                proximity={64}
+                inactiveZone={0.01}
+                borderWidth={3}
+              />
+              <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl border-[0.75px] border-white/5 p-8 md:p-10 overflow-hidden">
               {isSuccess ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -390,7 +432,8 @@ export function Contact() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     </div>
   );
 }
