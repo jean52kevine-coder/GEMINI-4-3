@@ -1,0 +1,31 @@
+export const tokens = {
+  colors: {
+    bg: '#121212',
+    bgElevated: '#1a1a1a',
+    bgHighlight: '#282828',
+    accent: '#1DB954',
+    accentHover: '#1ed760',
+    accentDim: 'rgba(29,185,84,0.12)',
+    cyan: '#00c2ff',
+    gradient: 'linear-gradient(135deg, #1DB954, #00c2ff)',
+    textPrimary: '#FFFFFF',
+    textSecondary: 'rgba(255,255,255,0.70)',
+    textMuted: 'rgba(255,255,255,0.40)',
+    border: 'rgba(255,255,255,0.08)',
+    borderAccent: 'rgba(29,185,84,0.30)',
+    card: 'rgba(255,255,255,0.03)',
+  },
+  shadows: {
+    accentGlow: '0 0 40px rgba(29,185,84,0.25)',
+    accentGlowStrong: '0 0 60px rgba(29,185,84,0.40)',
+    cardHover: '0 20px 60px rgba(0,0,0,0.40)',
+  },
+  radius: {
+    sm: '8px',
+    md: '12px',
+    lg: '16px',
+    xl: '20px',
+    xxl: '24px',
+    full: '999px',
+  },
+};
