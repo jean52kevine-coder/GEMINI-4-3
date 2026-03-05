@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Navbar } from './components/Navbar';
+import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
+import { BackgroundPremium } from './components/ui/BackgroundPremium';
 import { Index } from './pages/Index';
 import { Services } from './pages/Services';
 import { Tarifs } from './pages/Tarifs';
@@ -14,8 +15,9 @@ import { Maintenance } from './pages/Maintenance';
 export default function App() {
   return (
     <BrowserRouter>
+      <BackgroundPremium />
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col relative z-10">
         <Navbar />
         <main className="flex-grow">
           <Routes>
