@@ -288,7 +288,11 @@ export default function HeroBackground({ variant = 'matrix' }:
           const angle = (Math.PI / 3) * i - Math.PI / 6;
           const hx = x + size * Math.cos(angle);
           const hy = y + size * Math.sin(angle);
-          i === 0 ? ctx.moveTo(hx, hy) : ctx.lineTo(hx, hy);
+          if (i === 0) {
+            ctx.moveTo(hx, hy);
+          } else {
+            ctx.lineTo(hx, hy);
+          }
         }
         ctx.closePath();
         ctx.strokeStyle = `rgba(29,185,84,${alpha})`;

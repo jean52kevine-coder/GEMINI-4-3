@@ -83,7 +83,7 @@ const TrustSection = () =>
         )}
         </StaggerContainer>
         <p className="text-center mt-6 font-dm text-[11px] text-muted-foreground">
-          ​
+          &nbsp;
         </p>
       </ScaleSection>
     </div>

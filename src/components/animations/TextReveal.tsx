@@ -9,7 +9,7 @@ interface TextRevealProps {
 }
 
 const TextReveal = ({ children, className = "", delay = 0, as = "div" }: TextRevealProps) => {
-  const Tag = motion[as] as any;
+  const Tag = motion[as as keyof typeof motion] as React.ElementType;
 
   return (
     <Tag
