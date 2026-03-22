@@ -1,7 +1,7 @@
 "use client";
 
-import React, { memo, useCallback, useEffect, useRef } from "react";
-import { cn } from "../../lib/utils";
+import { memo, useCallback, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 import { animate } from "motion/react";
 
 interface GlowingEffectProps {
@@ -16,6 +16,7 @@ interface GlowingEffectProps {
   movementDuration?: number;
   borderWidth?: number;
 }
+
 const GlowingEffect = memo(
   ({
     blur = 0,
@@ -77,7 +78,7 @@ const GlowingEffect = memo(
 
           const currentAngle =
             parseFloat(element.style.getPropertyValue("--start")) || 0;
-          let targetAngle =
+          const targetAngle =
             (180 * Math.atan2(mouseY - center[1], mouseX - center[0])) /
               Math.PI +
             90;
@@ -120,14 +121,6 @@ const GlowingEffect = memo(
     return (
       <>
         <div
-          className={cn(
-            "pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity",
-            glow && "opacity-100",
-            variant === "white" && "border-white",
-            disabled && "!block"
-          )}
-        />
-        <div
           ref={containerRef}
           style={
             {
@@ -140,45 +133,48 @@ const GlowingEffect = memo(
               "--gradient":
                 variant === "white"
                   ? `repeating-conic-gradient(
-                  from 236.84deg at 50% 50%,
-                  var(--black),
-                  var(--black) calc(25% / var(--repeating-conic-gradient-times))
-                )`
-                  : `radial-gradient(circle, #00c2ff 10%, #00c2ff00 20%),
-                radial-gradient(circle at 40% 40%, #1DB954 5%, #1DB95400 15%),
-                radial-gradient(circle at 60% 60%, #00E5A0 10%, #00E5A000 20%), 
-                radial-gradient(circle at 40% 60%, #1ed760 10%, #1ed76000 20%),
-                repeating-conic-gradient(
-                  from 236.84deg at 50% 50%,
-                  #00c2ff 0%,
-                  #1DB954 calc(25% / var(--repeating-conic-gradient-times)),
-                  #00E5A0 calc(50% / var(--repeating-conic-gradient-times)), 
-                  #1ed760 calc(75% / var(--repeating-conic-gradient-times)),
-                  #00c2ff calc(100% / var(--repeating-conic-gradient-times))
-                )`,
+                      from calc(var(--start) * 1deg),
+                      hsl(0 0% 100% / 0.8) 0%,
+                      hsl(0 0% 100% / 0.4) calc(100% / var(--repeating-conic-gradient-times)),
+                      hsl(0 0% 40% / 0) calc(100% / var(--repeating-conic-gradient-times)),
+                      hsl(0 0% 100% / 0.8) calc(200% / var(--repeating-conic-gradient-times))
+                    )`
+                  : `repeating-conic-gradient(
+                      from calc(var(--start) * 1deg),
+                      hsl(145 63% 42% / 0.8) 0%,
+                      hsl(145 63% 50% / 0.6) calc(100% / var(--repeating-conic-gradient-times)),
+                      hsl(145 63% 30% / 0) calc(100% / var(--repeating-conic-gradient-times)),
+                      hsl(145 63% 42% / 0.8) calc(200% / var(--repeating-conic-gradient-times))
+                    )`,
             } as React.CSSProperties
           }
           className={cn(
-            "pointer-events-none absolute inset-0 rounded-[inherit] opacity-100 transition-opacity",
-            glow && "opacity-100",
-            blur > 0 && "blur-[var(--blur)] ",
-            className,
+            "pointer-events-none absolute -inset-px rounded-[inherit] opacity-100 transition-opacity duration-300",
+            glow ? "opacity-100" : "opacity-[var(--active)]",
             disabled && "!hidden"
           )}
         >
           <div
             className={cn(
-              "glow",
-              "rounded-[inherit]",
-              'after:content-[""] after:rounded-[inherit] after:absolute after:inset-[calc(-1*var(--glowingeffect-border-width))]',
-              "after:[border:var(--glowingeffect-border-width)_solid_transparent]",
-              "after:[background:var(--gradient)] after:[background-attachment:fixed]",
-              "after:opacity-[var(--active)] after:transition-opacity after:duration-300",
-              "after:[mask-clip:padding-box,border-box]",
-              "after:[mask-composite:intersect]",
-              "after:[mask-image:linear-gradient(#0000,#0000),conic-gradient(from_calc((var(--start)-var(--spread))*1deg),#00000000_0deg,#fff,#00000000_calc(var(--spread)*2deg))]"
+              "absolute inset-[calc(-1*var(--glowingeffect-border-width))] rounded-[inherit] border-[length:var(--glowingeffect-border-width)] border-solid border-transparent",
+              "[background-clip:padding-box,border-box]",
+              "[background-origin:padding-box,border-box]",
+              "[background:linear-gradient(hsl(var(--card-dark)),hsl(var(--card-dark)))_padding-box,var(--gradient)_border-box]",
+              "mask-composite-exclude",
+              "[mask-composite:exclude]",
+              "[mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)]",
+              blur > 0 && "blur-[var(--blur)]",
+              className,
+              disabled && "!hidden"
             )}
-          />
+          >
+            <div
+              className="absolute inset-[calc(-1*var(--spread)*1px)] rounded-[inherit] opacity-[var(--active)]"
+              style={{
+                background: `radial-gradient(circle, hsl(145 63% 42% / 0.15), transparent 70%)`,
+              }}
+            />
+          </div>
         </div>
       </>
     );
